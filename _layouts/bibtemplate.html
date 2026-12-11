@@ -1,7 +1,11 @@
 ---
 ---
 <div class="pub-entry mb-3">
-  <a href="pubs/{{ entry.key }}.pdf" class="pub-title"><strong>{{ entry.title }}</strong></a>
+  {% if entry.note == "Accepted for publication" %}
+    <strong class="pub-title">{{ entry.title }}</strong>
+  {% else %}
+    <a href="pubs/{{ entry.key }}.pdf" class="pub-title"><strong>{{ entry.title }}</strong></a>
+  {% endif %}
   &thinsp;<a class="bib-toggle" data-bs-toggle="collapse"
      href="#bib-{{ entry.key }}" role="button"
      aria-expanded="false" aria-controls="bib-{{ entry.key }}">[bib]</a>
@@ -12,6 +16,7 @@
     {%- if entry.booktitle %}{{ entry.booktitle }}{% endif -%}
     {%- if entry.howpublished %}{{ entry.howpublished }}{% endif -%}
   </em>
+  {%- if entry.note == "Accepted for publication" %}, accepted for publication{% endif %}
   {%- if entry.year %}, {{ entry.year }}.{% endif %}
   <div class="collapse" id="bib-{{ entry.key }}">
     <div class="card card-body bib-block mt-1 mb-1">
